@@ -3,10 +3,10 @@ HW4
 Claude
 
 2. Workflow with AI usage included
-- I gave Claude the AirAsia Requirements Document, a summary certain parts of the HW4 instruction, the course authentication handout, and my HW3 repository.
+- I gave Claude the AirAsia Requirements Document, a summary of certain parts of the HW4 instruction, the course authentication handout, and my HW3 repository.
 - Claude updated schema.sql and seed.sql with the USER and REDEMPTION tables and generated the password_hash() values for the test accounts.
-- I wanted to practice myself so I implemented parts 2-7 myself and then had claude clean them up for me so they were a bit more readable and add comments.
-- I manually tested all my implementation up to this point. I made sure I could login as all the different accounts I made and that the admin account had it's role assigned properly. I made sure accounts could redeem gift cards. Currently admin's and customers can redeem as the design document doesn't say admins shouldn't be able to.
+- I wanted to practice myself so I implemented parts 2-7 myself and then had claude generate versions that I compared to mine and ended up using his code as it was cleaner. This was very useful and a method I plan to use more in my continued practice in coding. I have my CS degree, but implemented AI in a way I like has been a struggle. This felt like a good middle ground. I also like claude's explanatory comments.
+- I manually tested all my implementation up to this point. I made sure I could login as all the different accounts I made and that the admin account had its role assigned properly. I made sure accounts could redeem gift cards. Currently admins and customers can redeem as the design document doesn't say admins shouldn't be able to.
 - Claude wrote tests/hw4-tests.php and tests/e2e-tests.sh, ran them, and found and fixed two defects (array form input and the Redeem button color), which are recorded in test-report.md.
-- Claude drafted the README.md traceability table and the HW4 rows in test-report.md.
+- Claude drafted the README.md traceability table and the HW4 rows in test-report.md and I confirmed them.
 - I reviewed the code, ran the application and the tests in my own Codespace, and checked the results against the requirements before submitting.
