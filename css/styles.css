@@ -243,3 +243,68 @@ main {
   color: var(--text-muted);
   margin-top: 1rem;
 }
+/* Alert messages (login errors and notices) */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.alert-error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Logged-in user label in the navigation */
+.nav-user {
+  color: #ffffff;
+  opacity: 0.85;
+  font-size: 0.9rem;
+  margin-left: 0.5rem;
+}
+
+/* Smaller button for table rows and cards */
+.btn-small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* Simple data tables (redeem list, profile) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.data-table th {
+  background: #f8f9fa;
+}
+
+.points-cell {
+  font-weight: 600;
+  color: var(--airasia-red);
+}
+
+/* Keep button text white inside gift card tiles (overrides .card-item-body a) */
+.card-item-body a.btn,
+.card-item-body a.btn:hover {
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 0.5rem;
+}

@@ -1,6 +1,12 @@
 <?php
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/validation.php';
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/authorization.php';
+
+$pdo = getDbConnection();
+$currentUser = requireLogin($pdo);
+requireRole($currentUser, ROLES_MANAGE_CARDS);
 
 $errors = [];
 $formValues = [
@@ -11,15 +17,16 @@ $formValues = [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $formValues['card_name'] = trim((string)($_POST['card_name'] ?? ''));
-    $formValues['card_type'] = trim((string)($_POST['card_type'] ?? ''));
-    $formValues['card_value'] = trim((string)($_POST['card_value'] ?? ''));
-    $formValues['points_required'] = trim((string)($_POST['points_required'] ?? ''));
+    verifyCsrfToken($_POST);
+
+    $formValues['card_name'] = inputString($_POST, 'card_name');
+    $formValues['card_type'] = inputString($_POST, 'card_type');
+    $formValues['card_value'] = inputString($_POST, 'card_value');
+    $formValues['points_required'] = inputString($_POST, 'points_required');
 
     $result = validateGiftCardData($_POST);
 
     if ($result['valid']) {
-        $pdo = getDbConnection();
         $stmt = $pdo->prepare(
             'INSERT INTO GIFTCARD (cardName, cardType, cardValue, points)
              VALUES (:cardName, :cardType, :cardValue, :points)'
@@ -57,6 +64,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php endif; ?>
 
     <form action="card-add.php" method="post" novalidate>
+        <?= csrfField() ?>
         <div class="form-group">
             <label for="card_name">Card Name</label>
             <input type="text" id="card_name" name="card_name" class="form-control"

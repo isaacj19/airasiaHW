@@ -1,6 +1,12 @@
 <?php
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/validation.php';
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/authorization.php';
+
+$pdo = getDbConnection();
+$currentUser = requireLogin($pdo);
+requireRole($currentUser, ROLES_MANAGE_CARDS);
 
 $rawId = ($_SERVER['REQUEST_METHOD'] === 'POST')
     ? ($_POST['card_id'] ?? null)
@@ -14,7 +20,6 @@ $notFoundMessage = '';
 if ($cardId === null) {
     $notFoundMessage = 'Invalid Gift Card identifier provided.';
 } else {
-    $pdo = getDbConnection();
     $stmt = $pdo->prepare('SELECT cardId, cardName, cardType, cardValue, points FROM GIFTCARD WHERE cardId = :cardId');
     $stmt->execute([':cardId' => $cardId]);
     $card = $stmt->fetch();
@@ -32,10 +37,12 @@ $formValues = [
 ];
 
 if ($card && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    $formValues['card_name'] = trim((string)($_POST['card_name'] ?? ''));
-    $formValues['card_type'] = trim((string)($_POST['card_type'] ?? ''));
-    $formValues['card_value'] = trim((string)($_POST['card_value'] ?? ''));
-    $formValues['points_required'] = trim((string)($_POST['points_required'] ?? ''));
+    verifyCsrfToken($_POST);
+
+    $formValues['card_name'] = inputString($_POST, 'card_name');
+    $formValues['card_type'] = inputString($_POST, 'card_type');
+    $formValues['card_value'] = inputString($_POST, 'card_value');
+    $formValues['points_required'] = inputString($_POST, 'points_required');
 
     $result = validateGiftCardData($_POST);
 
@@ -90,6 +97,7 @@ require_once __DIR__ . '/includes/header.php';
 
         <form action="card-update.php?card_id=<?= (int)$card['cardId'] ?>" method="post" novalidate>
             <input type="hidden" name="card_id" value="<?= (int)$card['cardId'] ?>">
+            <?= csrfField() ?>
 
             <div class="form-group">
                 <label for="card_name">Card Name</label>

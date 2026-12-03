@@ -1,7 +1,12 @@
 <?php
 require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/authorization.php';
 
 $pdo = getDbConnection();
+$currentUser = requireLogin($pdo);
+requireRole($currentUser, ROLES_VIEW_CARDS);
+
 $stmt = $pdo->query('SELECT cardId, cardName, cardType, cardValue, points FROM GIFTCARD ORDER BY cardId ASC');
 $cards = $stmt->fetchAll();
 
@@ -26,9 +31,16 @@ require_once __DIR__ . '/includes/header.php';
 
 <div class="catalog-header">
     <h2>Available Rewards (<?= count($cards) ?>)</h2>
-    <div>
-        <a href="card-add.php" class="btn btn-primary">Add Gift Card</a>
-    </div>
+    <?php if (hasRole($currentUser, ROLES_MANAGE_CARDS) || hasRole($currentUser, ROLES_ADD_CUSTOMER)): ?>
+        <div class="action-buttons" style="margin-top: 0;">
+            <?php if (hasRole($currentUser, ROLES_MANAGE_CARDS)): ?>
+                <a href="card-add.php" class="btn btn-primary">Add Gift Card</a>
+            <?php endif; ?>
+            <?php if (hasRole($currentUser, ROLES_ADD_CUSTOMER)): ?>
+                <a href="cust-add.php" class="btn btn-secondary">Add Customer</a>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
 </div>
 
 <?php if (empty($cards)): ?>
@@ -49,6 +61,9 @@ require_once __DIR__ . '/includes/header.php';
                         </a>
                     </h3>
                     <p class="points-tag"><?= number_format((int)$card['points']) ?> Points Needed</p>
+                    <?php if (hasRole($currentUser, ROLES_REDEEM)): ?>
+                        <a href="redeem.php?card_id=<?= (int)$card['cardId'] ?>" class="btn btn-primary btn-small">Redeem</a>
+                    <?php endif; ?>
                 </div>
             </div>
         <?php endforeach; ?>

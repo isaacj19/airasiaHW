@@ -1,3 +1,21 @@
+-- AirAsia Rewards Redemption seed data (HW4)
+-- Run after schema.sql. Parent rows are inserted before the rows that reference them.
+--
+-- Test logins (plain text shown here for grading only; the database stores password_hash() values):
+--   Admin     bsmith / mysecret
+--   Customer  pjones / acrobat
+--   Customers kwong, mtan, rlee / rewards
+
+PRAGMA foreign_keys = ON;
+
+INSERT INTO USER (userId, userName, password, firstName, lastName, role) VALUES
+(1, 'bsmith', '$2y$10$Y13LKwA5fRYWDjYwBNO1TucMsM92jO1EV7yvOJISXyY0Vegg0aViO', 'Bob', 'Smith', 'Admin'),
+(2, 'pjones', '$2y$10$.dmUfUmCouaNl.1gw5qgXuOQf/ElVXRuRZqOm6Yfs2UWqfUoOiaDy', 'Pat', 'Jones', 'Customer'),
+(3, 'kwong', '$2y$10$ZNDo4WtJRn5e7EwfxQ5/m.IpHqGq84kPSOkU./N1EcdDdZmYL8jtu', 'Kai', 'Wong', 'Customer'),
+(4, 'mtan', '$2y$10$ZNDo4WtJRn5e7EwfxQ5/m.IpHqGq84kPSOkU./N1EcdDdZmYL8jtu', 'Mei', 'Tan', 'Customer'),
+(5, 'rlee', '$2y$10$ZNDo4WtJRn5e7EwfxQ5/m.IpHqGq84kPSOkU./N1EcdDdZmYL8jtu', 'Ravi', 'Lee', 'Customer');
+
+-- Existing HW3 accounts; userId now references USER.
 INSERT INTO ACCOUNT (userId, accountType, points) VALUES
 (1, 'BIG Gold', 25000),
 (2, 'BIG Platinum', 60000),
@@ -5,7 +23,7 @@ INSERT INTO ACCOUNT (userId, accountType, points) VALUES
 (4, 'BIG Gold', 15000),
 (5, 'BIG Member', 8200);
 
-
+-- Existing HW3 gift cards.
 INSERT INTO GIFTCARD (cardName, cardType, cardValue, points) VALUES
 ('AirAsia $100 Flight Voucher', 'Travel', 100.00, 10000),
 ('Plaza Premium Lounge Pass', 'Travel', 50.00, 5000),

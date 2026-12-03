@@ -1,4 +1,5 @@
 <?php
+// Shared page header. Pages set $pageTitle and $currentUser (from requireLogin()) before including it.
 if (!isset($pageTitle)) {
     $pageTitle = 'AirAsia Rewards Catalog';
 }
@@ -17,6 +18,8 @@ if (!isset($headerHeading)) {
 <body>
     <header>
         <h1><?= htmlspecialchars($headerHeading, ENT_QUOTES, 'UTF-8') ?></h1>
-        <?php require_once __DIR__ . '/nav.php'; ?>
+        <?php if (isset($currentUser)): ?>
+            <?php require_once __DIR__ . '/nav.php'; ?>
+        <?php endif; ?>
     </header>
     <main>

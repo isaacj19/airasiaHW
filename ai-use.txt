@@ -1,5 +1,12 @@
+HW4
 1. AI Tool Used:
-Google Gemini
+Claude
 
-2. Usage
-- I mostly had it help me with that last few parts in testing. I asked it for a comprehensive tesitng suite and examples of what to do to test them. I  had it help me write the testing php file. Finally had it help me format the markdown files and complete the tests.
+2. Workflow with AI usage included
+- I gave Claude the AirAsia Requirements Document, a summary certain parts of the HW4 instruction, the course authentication handout, and my HW3 repository.
+- Claude updated schema.sql and seed.sql with the USER and REDEMPTION tables and generated the password_hash() values for the test accounts.
+- I wanted to practice myself so I implemented parts 2-7 myself and then had claude clean them up for me so they were a bit more readable and add comments.
+- I manually tested all my implementation up to this point. I made sure I could login as all the different accounts I made and that the admin account had it's role assigned properly. I made sure accounts could redeem gift cards. Currently admin's and customers can redeem as the design document doesn't say admins shouldn't be able to.
+- Claude wrote tests/hw4-tests.php and tests/e2e-tests.sh, ran them, and found and fixed two defects (array form input and the Redeem button color), which are recorded in test-report.md.
+- Claude drafted the README.md traceability table and the HW4 rows in test-report.md.
+- I reviewed the code, ran the application and the tests in my own Codespace, and checked the results against the requirements before submitting.
